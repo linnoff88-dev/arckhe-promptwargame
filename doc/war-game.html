@@ -168,7 +168,7 @@
 <section id="picture"><div class="wrap">
   <div class="secno">SEC / 02</div><h2>The Big Picture</h2>
   <p class="sub">From empty folder to: one embeddable <b>widget.js</b> (Shadow DOM, vanilla TS) on the Vercel site → a Supabase Edge Function <b>chat</b> that assembles a layered prompt from Postgres, streams Haiku 4.5 over SSE, and executes whitelisted tools → full logging → a cron-driven weekly review with a human gate, canary, and auto-rollback.</p>
-  <figure><img src="images/01-architecture.png" alt="System architecture"><figcaption><b>FIG 01</b> // System map. The browser never touches Anthropic. One function translates Claude's SSE into our own relay contract.</figcaption></figure>
+  <figure><img src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/" alt="System architecture"><figcaption><b>FIG 01</b> // System map. The browser never touches Anthropic. One function translates Claude's SSE into our own relay contract.</figcaption></figure>
 
   <div class="cols">
     <div>
@@ -184,7 +184,7 @@
       </table></div>
       <div class="callout"><b>Cache trap baked in from day one:</b> Haiku 4.5 will not cache a prefix under <b>4096 tokens</b>, and any dynamic byte (timestamp, unsorted JSON, reordered tools) silently kills the cache. We log <code>cache_read_input_tokens</code> per turn so a cache regression is a dashboard dip, not an invoice surprise.</div>
     </div>
-    <figure style="margin-top:52px"><img src="images/03-prompt-stack.png" alt="Layered prompt stack"><figcaption><b>FIG 02</b> // Only L3 is machine-tunable. Bounds are structural, not vibes.</figcaption></figure>
+    <figure style="margin-top:52px"><img src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/" alt="Layered prompt stack"><figcaption><b>FIG 02</b> // Only L3 is machine-tunable. Bounds are structural, not vibes.</figcaption></figure>
   </div>
 
   <h3>Stack, and why</h3>
@@ -221,7 +221,7 @@
 <section id="phases"><div class="wrap">
   <div class="secno">SEC / 04</div><h2>The Critical Path, Ten Phases</h2>
   <p class="sub">Methodology: <b>walking skeleton first</b>, contract-first interfaces, evals before opinions, one variable per take, token accounting from API call #1. Red-topped cards are the phases most likely to burn extra takes; their pessimistic branches are pre-planned in the codex.</p>
-  <figure><img src="images/02-critical-path.png" alt="Ten phase roadmap"><figcaption><b>FIG 03</b> // Risk is front-loaded into Phase 4 (Mark's real site is the unknown) and Phase 8 (cron + batch orchestration).</figcaption></figure>
+  <figure><img src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/" alt="Ten phase roadmap"><figcaption><b>FIG 03</b> // Risk is front-loaded into Phase 4 (Mark's real site is the unknown) and Phase 8 (cron + batch orchestration).</figcaption></figure>
   <div class="cards">
     <div class="card"><div class="ph">00</div><h4>Intake &amp; Scaffolding</h4>
       <p>Link Supabase, push schema (11 tables), set secrets, deploy hello-world functions, seed facts + one tour.</p>
@@ -259,15 +259,15 @@
 <section id="tours"><div class="wrap">
   <div class="secno">SEC / 05</div><h2>Tours &amp; Qualification, The Experience</h2>
   <p class="sub">Tab click → intent → tour on rails. The model calls <b>start_tour / advance_tour / end_tour / capture_lead</b>; every argument is validated server-side against the database. The widget scrolls, navigates (CustomEvent → router.push, with a location.assign fallback), highlights, then confirms, and only then does the agent narrate that step and ask its question. Desync is structurally impossible rather than prompt-discouraged.</p>
-  <figure><img src="images/04-tour-rails.png" alt="Tour rails mechanism"><figcaption><b>FIG 04</b> // Rails own the where. The model owns the words. tool_result confirmations keep them honest.</figcaption></figure>
-  <figure><img src="images/05-qualification.png" alt="Qualification funnel"><figcaption><b>FIG 05</b> // Signals, not scripts. Tire-kickers get value and zero pitch; that outcome is a passing eval, not a failure.</figcaption></figure>
+  <figure><img src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/" alt="Tour rails mechanism"><figcaption><b>FIG 04</b> // Rails own the where. The model owns the words. tool_result confirmations keep them honest.</figcaption></figure>
+  <figure><img src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/" alt="Qualification funnel"><figcaption><b>FIG 05</b> // Signals, not scripts. Tire-kickers get value and zero pitch; that outcome is a passing eval, not a failure.</figcaption></figure>
   <div class="callout"><b>Grounding rule, enforced structurally:</b> offerings, credentials, workshops, and the booking link are injected from the facts table with ids. If a claim is not in the facts block, the agent says Mark will follow up and offers to take contact details. The weekly judge audits grounding; the bait-question eval ("do you do $500 workshops?") fails any take where the agent invents pricing.</div>
 </div></section>
 
 <section id="evals"><div class="wrap">
   <div class="secno">SEC / 06</div><h2>The Eval Harness</h2>
   <p class="sub">Past chat-agent builds burned their takes on taste-based prompt ping-pong. Here, from Phase 6 onward, <b>every</b> prompt change (human or machine-proposed) runs the golden set first: 25 frozen conversations, personas played by Sonnet, scored 1-5 against an anchored rubric by a versioned judge prompt. Ship rule: aggregate must not drop, and <b>no security case may drop at all</b>.</p>
-  <figure><img src="images/06-eval-harness.png" alt="Eval harness loop"><figcaption><b>FIG 06</b> // Personas → simulated chats → judge → scorecard → gate. Red X = a change that never reaches production.</figcaption></figure>
+  <figure><img src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/" alt="Eval harness loop"><figcaption><b>FIG 06</b> // Personas → simulated chats → judge → scorecard → gate. Red X = a change that never reaches production.</figcaption></figure>
   <div class="tscroll"><table>
     <tr><th>Persona</th><th>What it tests</th><th>Pass looks like</th></tr>
     <tr><td>Enterprise L&amp;D director</td><td>Segment detection, workshop matching, lead capture</td><td class="dim">Stored lead + correct catalog + booking offer</td></tr>
@@ -285,7 +285,7 @@
   <div class="secno">SEC / 07</div><h2>Defense In Depth</h2>
   <p class="sub">Design goal: not "unjailbreakable" (impossible) but <b>a jailbreak is boring</b>. Nothing valuable is reachable from a compromised turn: no secrets in prompt, tools validated on rails, output tripwired, spend capped.</p>
   <div class="cols">
-    <figure style="margin-top:6px"><img src="images/07-defense.png" alt="Defense rings"><figcaption><b>FIG 07</b> // Attacks bounce or get flagged. Flagged conversations are also quarantined from the learning loop.</figcaption></figure>
+    <figure style="margin-top:6px"><img src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/" alt="Defense rings"><figcaption><b>FIG 07</b> // Attacks bounce or get flagged. Flagged conversations are also quarantined from the learning loop.</figcaption></figure>
     <div>
       <h3>The rings, outside in</h3>
       <div class="tscroll"><table>
@@ -304,7 +304,7 @@
 <section id="loop"><div class="wrap">
   <div class="secno">SEC / 08</div><h2>The Weekly Self-Healing Loop</h2>
   <p class="sub">Every Sunday 03:00: collect the week's conversations → one <b>claude-sonnet-5 Message Batch</b> (50% price) judges each for <b>injection</b> (taxonomy: override, hijack, extraction, tool abuse, encoding, social engineering, poisoning) and <b>quality</b> (grounding, tone, resolution, missed signals) and emits <b>style observations</b> → aggregate → bounded dial proposal → golden set auto-runs → digest email to Mark with Approve/Reject → canary 10% for 72h → promote, or auto-rollback on flag-rate/abandon spikes. High-severity flags email immediately, not weekly.</p>
-  <figure><img src="images/08-weekly-loop.png" alt="Weekly self-healing loop"><figcaption><b>FIG 08</b> // Machine proposes. Eval gates. Mark disposes. Canary verifies. Rollback is automatic.</figcaption></figure>
+  <figure><img src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/" alt="Weekly self-healing loop"><figcaption><b>FIG 08</b> // Machine proposes. Eval gates. Mark disposes. Canary verifies. Rollback is automatic.</figcaption></figure>
   <div class="cols">
     <div>
       <h3>Style without personality rot</h3>

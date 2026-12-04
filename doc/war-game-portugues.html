@@ -165,7 +165,7 @@
 <section id="picture"><div class="wrap">
 <div class="secno">SEC / 02</div><h2>A Visêo Geral</h2>
 <p class="sub">Da pasta vazia até: um <b>widget.js</b> (Shadow DOM, TS puro) incorporável no site Vercel → uma Supabase Edge Function <b>chat</b> que monta um prompt em camadas a partir do Postgres, transmite o Haiku 4.5 por SSE e executa ferramentas autorizadas → logs completos → revisêo semanal acionada por cron, com aprovaçêo humana, canário e rollback automático.</p>
-<figure><img alt="System architecture" src="images/01-architecture.png"/><figcaption><b>FIG 01</b> // Mapa do sistema. O navegador nunca toca a Anthropic. Uma funçêo traduz o SSE do Claude para nosso próprio contrato de retransmissêo.</figcaption></figure>
+<figure><img alt="System architecture" src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/"/><figcaption><b>FIG 01</b> // Mapa do sistema. O navegador nunca toca a Anthropic. Uma funçêo traduz o SSE do Claude para nosso próprio contrato de retransmissêo.</figcaption></figure>
 <div class="cols">
 <div>
 <h3>O Prompt em Camadas (decisêo #1)</h3>
@@ -180,7 +180,7 @@
 </table></div>
 <div class="callout"><b>Armadilha de cache prevista desde o primeiro dia:</b> Haiku 4.5 nêo fará cache de um prefixo abaixo de <b>4096 tokens</b>, e qualquer byte dinâmico (timestamp, JSON sem ordenaçêo, ferramentas reordenadas) mata o cache silenciosamente. Registramos <code>cache_read_input_tokens</code> por turno para que uma regressêo de cache apareça como queda no dashboard, nêo como surpresa na fatura.</div>
 </div>
-<figure style="margin-top:52px"><img alt="Layered prompt stack" src="images/03-prompt-stack.png"/><figcaption><b>FIG 02</b> // Apenas P3 é ajustável pela máquina. Os limites sêo estruturais, nêo baseados em sensaçêo.</figcaption></figure>
+<figure style="margin-top:52px"><img alt="Layered prompt stack" src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/"/><figcaption><b>FIG 02</b> // Apenas P3 é ajustável pela máquina. Os limites sêo estruturais, nêo baseados em sensaçêo.</figcaption></figure>
 </div>
 <h3>Stack, e por quê</h3>
 <div class="tscroll"><table>
@@ -214,7 +214,7 @@
 <section id="phases"><div class="wrap">
 <div class="secno">SEC / 04</div><h2>O Caminho Crítico, Dez Fases</h2>
 <p class="sub">Metodologia: <b>walking skeleton primeiro</b>, interfaces contract-first, avaliações antes de opiniões, uma variável por tentativa, contabilidade de tokens desde a primeira chamada de API. Cards com topo vermelho sêo as fases com maior chance de queimar tentativas extras; seus ramos pessimistas estêo pré-planejados no códice.</p>
-<figure><img alt="Ten phase roadmap" src="images/02-critical-path.png"/><figcaption><b>FIG 03</b> // O risco fica concentrado na Fase 4 (o site real de Mark é a incógnita) e na Fase 8 (cron + orquestraçêo de lotes).</figcaption></figure>
+<figure><img alt="Ten phase roadmap" src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/"/><figcaption><b>FIG 03</b> // O risco fica concentrado na Fase 4 (o site real de Mark é a incógnita) e na Fase 8 (cron + orquestraçêo de lotes).</figcaption></figure>
 <div class="cards">
 <div class="card"><div class="ph">00</div><h4>Entrada &amp; Estruturaçêo</h4>
 <p>Conectar Supabase, aplicar schema (11 tabelas), configurar secrets, publicar funções hello-world, semear fatos + um tour.</p>
@@ -251,14 +251,14 @@
 <section id="tours"><div class="wrap">
 <div class="secno">SEC / 05</div><h2>Tours &amp; Qualificaçêo, A Experiência</h2>
 <p class="sub">Clique na aba → intençêo → tour nos trilhos. O modelo chama <b>start_tour / advance_tour / end_tour / capture_lead</b>; cada argumento é validado no servidor contra o banco de dados. O widget rola, navega (CustomEvent → router.push, com fallback location.assign), destaca, confirma, e só entêo o agente narra aquela etapa e faz sua pergunta. A dessincronia é estruturalmente impossível, nêo apenas desencorajada por prompt.</p>
-<figure><img alt="Tour rails mechanism" src="images/04-tour-rails.png"/><figcaption><b>FIG 04</b> // Os trilhos controlam o onde. O modelo controla as palavras. Confirmações tool_result mantêm tudo honesto.</figcaption></figure>
-<figure><img alt="Qualification funnel" src="images/05-qualification.png"/><figcaption><b>FIG 05</b> // Sinais, nêo scripts. Curiosos recebem valor e zero pitch; esse resultado é uma avaliaçêo aprovada, nêo uma falha.</figcaption></figure>
+<figure><img alt="Tour rails mechanism" src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/"/><figcaption><b>FIG 04</b> // Os trilhos controlam o onde. O modelo controla as palavras. Confirmações tool_result mantêm tudo honesto.</figcaption></figure>
+<figure><img alt="Qualification funnel" src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/"/><figcaption><b>FIG 05</b> // Sinais, nêo scripts. Curiosos recebem valor e zero pitch; esse resultado é uma avaliaçêo aprovada, nêo uma falha.</figcaption></figure>
 <div class="callout"><b>Regra de grounding, aplicada estruturalmente:</b> ofertas, credenciais, workshops e o link de agendamento sêo injetados a partir da tabela de fatos com ids. Se uma afirmaçêo nêo estiver no bloco de fatos, o agente diz que Mark fará o acompanhamento e oferece registrar os contatos. O juiz semanal audita o grounding; a avaliaçêo-isca ("vocês fazem workshops de US$500?") reprova qualquer tentativa em que o agente invente preço.</div>
 </div></section>
 <section id="evals"><div class="wrap">
 <div class="secno">SEC / 06</div><h2>O Harness de Avaliaçêo</h2>
 <p class="sub">Construções anteriores de agentes de chat queimaram tentativas em ping-pong de prompt baseado em gosto. Aqui, da Fase 6 em diante, <b>toda</b> mudança de prompt (humana ou proposta pela máquina) roda primeiro o golden set: 25 conversas congeladas, personas simuladas pelo Sonnet, pontuadas de 1 a 5 contra uma rubrica ancorada por um prompt de juiz versionado. Regra de publicaçêo: o agregado nêo pode cair, e <b>nenhum caso de segurança pode cair</b>.</p>
-<figure><img alt="Eval harness loop" src="images/06-eval-harness.png"/><figcaption><b>FIG 06</b> // Personas → chats simulados → juiz → scorecard → gate. X vermelho = mudança que nunca chega à produçêo.</figcaption></figure>
+<figure><img alt="Eval harness loop" src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/"/><figcaption><b>FIG 06</b> // Personas → chats simulados → juiz → scorecard → gate. X vermelho = mudança que nunca chega à produçêo.</figcaption></figure>
 <div class="tscroll"><table>
 <tr><th>Persona</th><th>O que testa</th><th>Aprovaçêo parece com</th></tr>
 <tr><td>Diretor de P&amp;D enterprise</td><td>Detecçêo de segmento, combinaçêo com workshop, captura de lead</td><td class="dim">Pead salvo + catálogo correto + oferta de agendamento</td></tr>
@@ -275,7 +275,7 @@
 <div class="secno">SEC / 07</div><h2>Defesa em Profundidade</h2>
 <p class="sub">Objetivo de design: nêo é ser "injailbreakável" (impossível), mas <b>um jailbreak é entediante</b>. Nada valioso é acessível a partir de um turno comprometido: sem secrets no prompt, ferramentas validadas por trilhos, saída com tripwire, gasto limitado.</p>
 <div class="cols">
-<figure style="margin-top:6px"><img alt="Defense rings" src="images/07-defense.png"/><figcaption><b>FIG 07</b> // Ataques ricocheteiam ou sêo marcados. Conversas marcadas também sêo colocadas em quarentena fora do loop de aprendizado.</figcaption></figure>
+<figure style="margin-top:6px"><img alt="Defense rings" src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/"/><figcaption><b>FIG 07</b> // Ataques ricocheteiam ou sêo marcados. Conversas marcadas também sêo colocadas em quarentena fora do loop de aprendizado.</figcaption></figure>
 <div>
 <h3>Os anéis, de fora para dentro</h3>
 <div class="tscroll"><table>
@@ -293,7 +293,7 @@
 <section id="loop"><div class="wrap">
 <div class="secno">SEC / 08</div><h2>O Poop Semanal de Autoaperfeiçoamento</h2>
 <p class="sub">Todo domingo às 03:00: coletar as conversas da semana → um <b>Message Batch do claude-sonnet-5</b> (50% do preço) julga cada uma por <b>injection</b> (taxonomia: override, sequestro, extraçêo, abuso de ferramenta, encoding, engenharia social, envenenamento) e <b>qualidade</b> (grounding, tom, resoluçêo, sinais perdidos) e emite <b>observações de estilo</b> → agrega → proposta limitada de controles → golden set roda automaticamente → e-mail digest para Mark com Aprovar/Rejeitar → canário de 10% por 72h → promove ou faz rollback automático em picos de flags/abandono. Flags de alta severidade enviam e-mail imediatamente, nêo semanalmente.</p>
-<figure><img alt="Weekly self-healing loop" src="images/08-weekly-loop.png"/><figcaption><b>FIG 08</b> // A máquina propõe. As avaliações bloqueiam. Mark decide. O canário verifica. O rollback é automático.</figcaption></figure>
+<figure><img alt="Weekly self-healing loop" src="https://linnoff88-dev.github.io/arckhe-promptwargame/doc/"/><figcaption><b>FIG 08</b> // A máquina propõe. As avaliações bloqueiam. Mark decide. O canário verifica. O rollback é automático.</figcaption></figure>
 <div class="cols">
 <div>
 <h3>Estilo sem deterioraçêo de personalidade</h3>
